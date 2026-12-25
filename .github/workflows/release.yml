@@ -19,6 +19,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      # The runner's default Java is newer than this Gradle version supports.
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -48,14 +55,6 @@ jobs:
           sed -i "s/^version: .*/version: $NEW_VERSION/" pubspec.yaml
           echo "version_name=$NEW_VERSION_NAME" >> "$GITHUB_OUTPUT"
 
-      - name: Commit version bump
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add pubspec.yaml
-          git commit -m "chore: release PagoBus v${{ steps.bump.outputs.version_name }} [skip ci]"
-          git push
-
       - name: Set up release signing
         if: env.HAS_SIGNING == 'true'
         run: |
@@ -74,6 +73,14 @@ jobs:
         run: |
           mkdir -p release
           cp build/app/outputs/flutter-apk/app-release.apk "release/PagoBus-v${{ steps.bump.outputs.version_name }}.apk"
+
+      - name: Commit version bump
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pubspec.yaml
+          git commit -m "chore: release PagoBus v${{ steps.bump.outputs.version_name }} [skip ci]"
+          git push
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
