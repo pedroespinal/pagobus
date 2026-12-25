@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../models/child.dart';
 import '../models/driver.dart';
 import '../services/database_service.dart';
+import '../utils/amount_parser.dart';
 import '../widgets/weekday_selector.dart';
 
 const _uuid = Uuid();
@@ -77,7 +78,7 @@ class _DriverFormSheetState extends State<DriverFormSheet> {
       phone: _phoneController.text.trim().isEmpty
           ? null
           : _phoneController.text.trim(),
-      defaultAmount: double.parse(_amountController.text.replaceAll(',', '.')),
+      defaultAmount: parseAmount(_amountController.text)!,
       defaultFrequency: _frequency,
       serviceWeekdays: _serviceWeekdays,
       standardDaysPerMonth:
@@ -140,7 +141,7 @@ class _DriverFormSheetState extends State<DriverFormSheet> {
                 decoration: InputDecoration(labelText: l10n.defaultAmountLabel),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) return l10n.requiredField;
-                  final parsed = double.tryParse(v.replaceAll(',', '.'));
+                  final parsed = parseAmount(v);
                   if (parsed == null || parsed <= 0) return l10n.invalidAmount;
                   return null;
                 },

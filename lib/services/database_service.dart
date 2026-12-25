@@ -144,13 +144,26 @@ class DatabaseService {
     return rows.map(Driver.fromMap).toList();
   }
 
-  Future<void> upsertDriver(Driver driver) async {
+  Future<void> upsertDriver(Driver driver) =>
+      _updateOrInsert('drivers', driver.id, driver.toMap());
+
+  /// INSERT OR REPLACE deletes the old row first, which would cascade to every
+  /// payment and attendance entry of a driver being edited.
+  Future<void> _updateOrInsert(
+    String table,
+    String id,
+    Map<String, Object?> values,
+  ) async {
     final db = await database;
-    await db.insert(
-      'drivers',
-      driver.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await db.transaction((txn) async {
+      final updated = await txn.update(
+        table,
+        values,
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      if (updated == 0) await txn.insert(table, values);
+    });
   }
 
   Future<void> deleteDriver(String driverId) async {
@@ -172,18 +185,32 @@ class DatabaseService {
     return rows.map(Child.fromMap).toList();
   }
 
-  Future<void> upsertChild(Child child) async {
-    final db = await database;
-    await db.insert(
-      'children',
-      child.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-  }
+  Future<void> upsertChild(Child child) =>
+      _updateOrInsert('children', child.id, child.toMap());
 
   Future<void> deleteChild(String childId) async {
     final db = await database;
-    await db.delete('children', where: 'id = ?', whereArgs: [childId]);
+    await db.transaction((txn) async {
+      // Databases upgraded from v1 have no foreign key on childId.
+      await txn.update(
+        'payments',
+        {'childId': null},
+        where: 'childId = ?',
+        whereArgs: [childId],
+      );
+      for (final row in await txn.query('drivers')) {
+        final driver = Driver.fromMap(row);
+        if (!driver.assignedChildIds.contains(childId)) continue;
+        final remaining = {...driver.assignedChildIds}..remove(childId);
+        await txn.update(
+          'drivers',
+          {'assignedChildIds': remaining.join(',')},
+          where: 'id = ?',
+          whereArgs: [driver.id],
+        );
+      }
+      await txn.delete('children', where: 'id = ?', whereArgs: [childId]);
+    });
   }
 
   // --- Payments ---

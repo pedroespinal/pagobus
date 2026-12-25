@@ -49,6 +49,14 @@ class AppTheme {
           ),
         ),
       ),
+      // The primary colour (bright yellow in the default palette) is unreadable
+      // as text on the light surface.
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: scheme.onSurface),
+      ),
+      inputDecorationTheme: InputDecorationThemeData(
+        floatingLabelStyle: TextStyle(color: scheme.onSurface),
+      ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: scheme.secondary,
         foregroundColor: scheme.onSecondary,

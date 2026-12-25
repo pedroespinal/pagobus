@@ -62,6 +62,14 @@ class HolidayService {
     _customCache = raw;
   }
 
+  /// Restores the list saved in a backup, replacing the current one.
+  Future<void> replaceCustomHolidays(List<Map<String, String>> holidays) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = holidays.map(jsonEncode).toList();
+    await prefs.setStringList(_prefsKey, raw);
+    _customCache = raw;
+  }
+
   Future<bool> isCustomHoliday(DateTime date) async {
     final raw =
         _customCache ??

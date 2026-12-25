@@ -25,7 +25,6 @@ class PagoBusApp extends StatefulWidget {
 class _PagoBusAppState extends State<PagoBusApp> with WidgetsBindingObserver {
   final _settings = SettingsService.instance;
   bool _loaded = false;
-  bool _hasPin = false;
   bool _locked = false;
 
   @override
@@ -41,7 +40,6 @@ class _PagoBusAppState extends State<PagoBusApp> with WidgetsBindingObserver {
     final hasPin = await AuthService.instance.hasPin();
     if (mounted) {
       setState(() {
-        _hasPin = hasPin;
         _locked = hasPin;
         _loaded = true;
       });
@@ -54,9 +52,14 @@ class _PagoBusAppState extends State<PagoBusApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused && _hasPin) {
-      _locked = true;
-    }
+    if (state == AppLifecycleState.paused) _lockIfPinSet();
+  }
+
+  /// Asks every time, so enabling or removing the PIN applies without a
+  /// restart.
+  Future<void> _lockIfPinSet() async {
+    final hasPin = await AuthService.instance.hasPin();
+    if (hasPin && mounted && !_locked) setState(() => _locked = true);
   }
 
   @override
@@ -88,9 +91,46 @@ class _PagoBusAppState extends State<PagoBusApp> with WidgetsBindingObserver {
       themeMode: _settings.themeMode,
       theme: AppTheme.light(_settings.palette),
       darkTheme: AppTheme.dark(_settings.palette),
-      home: _locked
-          ? LockScreen(onUnlocked: () => setState(() => _locked = false))
-          : const HomeScreen(),
+      // The lock sits above the navigator so it also covers pushed screens,
+      // sheets and dialogs, without losing what was open underneath.
+      builder: (context, child) => Stack(
+        children: [
+          ExcludeFocus(excluding: _locked, child: child!),
+          if (_locked)
+            Positioned.fill(
+              child: Overlay(
+                initialEntries: [
+                  OverlayEntry(
+                    builder: (context) => LockScreen(
+                      onUnlocked: () => setState(() => _locked = false),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+      // Not built until the first unlock, so no dialog opens behind the lock.
+      home: _Home(locked: _locked),
     );
+  }
+}
+
+class _Home extends StatefulWidget {
+  final bool locked;
+
+  const _Home({required this.locked});
+
+  @override
+  State<_Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<_Home> {
+  bool _unlockedOnce = false;
+
+  @override
+  Widget build(BuildContext context) {
+    _unlockedOnce = _unlockedOnce || !widget.locked;
+    return _unlockedOnce ? const HomeScreen() : const Scaffold();
   }
 }

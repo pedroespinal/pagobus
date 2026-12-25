@@ -10,6 +10,7 @@ import '../models/driver.dart';
 import '../models/payment.dart';
 import '../models/service_record.dart';
 import 'database_service.dart';
+import 'holiday_service.dart';
 
 /// Exports/imports the full local database (drivers, children, payments,
 /// attendance) as a single JSON file, so the user can back it up or move it
@@ -31,6 +32,7 @@ class BackupService {
       'children': children.map((c) => c.toMap()).toList(),
       'payments': payments.map((p) => p.toMap()).toList(),
       'serviceRecords': serviceRecords.map((r) => r.toMap()).toList(),
+      'holidays': await HolidayService.instance.getCustomHolidays(),
     };
 
     final dir = await getTemporaryDirectory();
@@ -74,6 +76,15 @@ class BackupService {
       payments: payments,
       serviceRecords: serviceRecords,
     );
+    // Older backups have no holidays; keep the current ones in that case.
+    final holidays = data['holidays'] as List<dynamic>?;
+    if (holidays != null) {
+      await HolidayService.instance.replaceCustomHolidays(
+        holidays
+            .map((h) => Map<String, String>.from(h as Map))
+            .toList(),
+      );
+    }
     return true;
   }
 }

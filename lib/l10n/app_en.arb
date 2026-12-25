@@ -4,7 +4,6 @@
   "navCalendar": "Calendar",
   "navDrivers": "Drivers",
   "navSettings": "Settings",
-
   "calendarTitle": "Payment calendar",
   "todayButton": "Today",
   "weekendLabel": "Weekend",
@@ -31,7 +30,6 @@
   "confirmDeleteTitle": "Confirm deletion",
   "confirmDeletePayment": "Delete this payment?",
   "confirmDeleteDriver": "Delete this driver/company? Their payments will be deleted too.",
-
   "driversTitle": "Drivers and companies",
   "addDriver": "Add driver/company",
   "editDriver": "Edit driver/company",
@@ -47,9 +45,12 @@
   "totalPending": "Total pending",
   "driverSummary": "{name} summary",
   "@driverSummary": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
-
   "settingsTitle": "Settings",
   "languageLabel": "Language",
   "languageSpanish": "Spanish",
@@ -71,19 +72,20 @@
   "appCreatedLabel": "App created on",
   "checkForUpdates": "Check for updates",
   "footerCredit": "Created by: Pedro Espinal — All rights reserved © 2026",
-
   "updateAvailableTitle": "New version available",
   "updateAvailableBody": "A new version of PagoBus is available ({version}). Tap to download it.",
   "@updateAvailableBody": {
-    "placeholders": { "version": { "type": "String" } }
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "updateNow": "Download",
   "updateLater": "Later",
   "upToDate": "You already have the latest version",
-
   "requiredField": "This field is required",
   "invalidAmount": "Enter a valid amount",
-
   "navReports": "Reports",
   "childLabel": "Child (optional)",
   "noChildSelected": "None",
@@ -95,21 +97,26 @@
   "assignedChildrenHint": "If you assign specific children, only they will show up when adding a payment for this driver. If you don't assign any, any child can be picked.",
   "totalByChild": "Total by child",
   "noPaymentsForChild": "No payments recorded for this child",
-
   "generatePayments": "Generate this month's payments",
   "generatePaymentsConfirmTitle": "Generate this month's payments",
   "generatePaymentsConfirm": "This month's payments will be generated for {name} based on their frequency (daily/weekly/monthly), without duplicating already-recorded days or weekends/holidays.",
   "@generatePaymentsConfirm": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "generatePaymentsDone": "{count} new payments generated",
   "@generatePaymentsDone": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "generatePaymentsNone": "No new payments to generate this month",
-
   "currencyLabel": "Currency",
-
   "securityLabel": "Security",
   "pinLockLabel": "PIN lock",
   "biometricLabel": "Fingerprint/face unlock",
@@ -123,13 +130,11 @@
   "unlock": "Unlock",
   "unlockPagoBus": "Unlock PagoBus",
   "useBiometric": "Use fingerprint/face",
-
   "notificationsSectionLabel": "Notifications",
   "reminderLabel": "Daily reminder",
   "reminderTimeLabel": "Reminder time",
   "reminderNotificationTitle": "PagoBus",
   "reminderNotificationBody": "Remember to check today's school transport payments",
-
   "backupLabel": "Data backup",
   "exportData": "Export data",
   "importData": "Import data",
@@ -138,12 +143,10 @@
   "importConfirmTitle": "Import data",
   "importConfirmBody": "This will replace all current data (drivers, children, and payments) with the selected file's data. This can't be undone. Continue?",
   "importError": "Couldn't import the selected file",
-
   "reportsTitle": "Reports",
   "totalByDriver": "Total by driver",
   "monthlyTrend": "Monthly trend",
   "noDataForReports": "No data to show yet",
-
   "serviceWeekdaysLabel": "Service days",
   "serviceWeekdaysHint": "Days of the week the driver normally provides the service",
   "weekdayMonShort": "M",
@@ -154,14 +157,17 @@
   "weekdaySatShort": "S",
   "weekdaySunShort": "S",
   "selectAtLeastOneDay": "Select at least one day",
-
   "paymentsTabLabel": "Payments",
   "attendanceLabel": "Attendance",
   "attendanceMonthSummary": "Received {received} of {total} days",
   "@attendanceMonthSummary": {
     "placeholders": {
-      "received": { "type": "int" },
-      "total": { "type": "int" }
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "received": "Received",
@@ -172,5 +178,86 @@
   "noAttendanceRecords": "No service days this month",
   "markNoServiceTooltip": "Mark day without service",
   "markNoServiceTitle": "Mark day without service",
-  "noServiceSaved": "Saved to attendance"
+  "noServiceSaved": "Saved to attendance",
+  "selectDaysTooltip": "Select several days",
+  "selectServiceDaysTooltip": "Select this month's service days",
+  "selectedDaysCount": "{count, plural, =0{Tap the days} =1{1 day selected} other{{count} days selected}}",
+  "@selectedDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assignButton": "Assign",
+  "applyButton": "Apply",
+  "allDrivers": "All drivers",
+  "amountPerDayLabel": "Amount per day",
+  "bulkDeletePayments": "Delete payments",
+  "bulkConfirmDelete": "{count, plural, =1{Delete 1 payment?} other{Delete {count} payments?}}",
+  "@bulkConfirmDelete": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkAdded": "{count, plural, =0{No payments were added.} =1{1 payment added.} other{{count} payments added.}}",
+  "@bulkAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkSkippedPaid": "{count, plural, =1{1 day already had a payment.} other{{count} days already had a payment.}}",
+  "@bulkSkippedPaid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkSkippedNoService": "{count, plural, =1{1 day is marked as no service.} other{{count} days are marked as no service.}}",
+  "@bulkSkippedNoService": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkUpdated": "{count, plural, =0{There were no payments to change.} =1{1 payment updated.} other{{count} payments updated.}}",
+  "@bulkUpdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkDeleted": "{count, plural, =0{There were no payments to delete.} =1{1 payment deleted.} other{{count} payments deleted.}}",
+  "@bulkDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkNoServiceSaved": "{count, plural, =1{1 day marked as no service.} other{{count} days marked as no service.}}",
+  "@bulkNoServiceSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkExtraDaysHint": "{count, plural, =1{1 day is a weekend or holiday; it will be saved as an extra service.} other{{count} days are weekends or holidays; they will be saved as extra services.}}",
+  "@bulkExtraDaysHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "extraServiceLabel": "Extra",
+  "exportError": "The data could not be exported"
 }

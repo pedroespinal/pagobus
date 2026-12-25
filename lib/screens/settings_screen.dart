@@ -235,6 +235,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           context,
         ).showSnackBar(SnackBar(content: Text(l10n.exportSuccess)));
       }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.exportError)));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -270,6 +276,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           context,
         ).showSnackBar(SnackBar(content: Text(l10n.importSuccess)));
         _loadChildren();
+        _loadHolidays();
       }
     } catch (_) {
       if (mounted) {
@@ -332,49 +339,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const Divider(),
                     ListTile(title: Text(l10n.themeLabel)),
+                    RadioGroup<ThemeMode>(
+                      groupValue: _settings.themeMode,
+                      onChanged: (v) => _settings.setThemeMode(v!),
+                      child: Column(
+                        children: [
                     RadioListTile<ThemeMode>(
                       title: Text(l10n.themeLight),
                       value: ThemeMode.light,
-                      groupValue: _settings.themeMode,
-                      onChanged: (v) => _settings.setThemeMode(v!),
                     ),
                     RadioListTile<ThemeMode>(
                       title: Text(l10n.themeDark),
                       value: ThemeMode.dark,
-                      groupValue: _settings.themeMode,
-                      onChanged: (v) => _settings.setThemeMode(v!),
                     ),
                     RadioListTile<ThemeMode>(
                       title: Text(l10n.themeSystem),
                       value: ThemeMode.system,
-                      groupValue: _settings.themeMode,
-                      onChanged: (v) => _settings.setThemeMode(v!),
+                    ),
+                        ],
+                      ),
                     ),
                     const Divider(),
                     ListTile(title: Text(l10n.paletteLabel)),
+                    RadioGroup<AppPalette>(
+                      groupValue: _settings.palette,
+                      onChanged: (v) => _settings.setPalette(v!),
+                      child: Column(
+                        children: [
                     RadioListTile<AppPalette>(
                       title: Text(l10n.paletteBusClassic),
                       value: AppPalette.busClassic,
-                      groupValue: _settings.palette,
-                      onChanged: (v) => _settings.setPalette(v!),
                     ),
                     RadioListTile<AppPalette>(
                       title: Text(l10n.paletteBlueTrust),
                       value: AppPalette.blueTrust,
-                      groupValue: _settings.palette,
-                      onChanged: (v) => _settings.setPalette(v!),
                     ),
                     RadioListTile<AppPalette>(
                       title: Text(l10n.paletteGreenSafe),
                       value: AppPalette.greenSafe,
-                      groupValue: _settings.palette,
-                      onChanged: (v) => _settings.setPalette(v!),
                     ),
                     RadioListTile<AppPalette>(
                       title: Text(l10n.palettePurpleModern),
                       value: AppPalette.purpleModern,
-                      groupValue: _settings.palette,
-                      onChanged: (v) => _settings.setPalette(v!),
+                    ),
+                        ],
+                      ),
                     ),
                     const Divider(),
                     ListTile(

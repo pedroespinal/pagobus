@@ -4,15 +4,14 @@
   "navCalendar": "Calendario",
   "navDrivers": "Choferes",
   "navSettings": "Ajustes",
-
   "calendarTitle": "Calendario de pagos",
   "todayButton": "Hoy",
   "weekendLabel": "Fin de semana",
   "holidayLabel": "Feriado",
-  "noPaymentsForDay": "Sin pagos registrados este dia",
+  "noPaymentsForDay": "Sin pagos registrados este día",
   "addPayment": "Agregar pago",
   "addExtraService": "Agregar servicio eventual",
-  "extraServiceHint": "Este dia normalmente no tiene cobro (fin de semana o feriado). Puedes agregar un servicio eventual.",
+  "extraServiceHint": "Este día normalmente no tiene cobro (fin de semana o feriado). Puedes agregar un servicio eventual.",
   "paid": "Pagado",
   "unpaid": "Pendiente",
   "markAsPaid": "Marcar como pagado",
@@ -28,28 +27,30 @@
   "cancel": "Cancelar",
   "delete": "Eliminar",
   "edit": "Editar",
-  "confirmDeleteTitle": "Confirmar eliminacion",
+  "confirmDeleteTitle": "Confirmar eliminación",
   "confirmDeletePayment": "¿Eliminar este pago?",
-  "confirmDeleteDriver": "¿Eliminar este chofer/empresa? Se eliminaran tambien sus pagos.",
-
+  "confirmDeleteDriver": "¿Eliminar este chofer/empresa? Se eliminarán también sus pagos.",
   "driversTitle": "Choferes y empresas",
   "addDriver": "Agregar chofer/empresa",
   "editDriver": "Editar chofer/empresa",
   "nameLabel": "Nombre",
   "companyLabel": "Empresa (opcional)",
-  "phoneLabel": "Telefono (opcional)",
+  "phoneLabel": "Teléfono (opcional)",
   "defaultAmountLabel": "Monto por defecto",
   "defaultFrequencyLabel": "Frecuencia por defecto",
-  "standardDaysPerMonthLabel": "Dias por mes (para calcular el monto diario)",
-  "standardDaysPerMonthHint": "El monto mensual se divide entre este numero para calcular el monto de un solo dia. Ej: 6,000 entre 20 dias = 300 por dia.",
-  "noDrivers": "Aun no has agregado choferes o empresas",
+  "standardDaysPerMonthLabel": "Días por mes (para calcular el monto diario)",
+  "standardDaysPerMonthHint": "El monto mensual se divide entre este numero para calcular el monto de un solo día. Ej: 6,000 entre 20 días = 300 por día.",
+  "noDrivers": "Aún no has agregado choferes o empresas",
   "totalPaid": "Total pagado",
   "totalPending": "Total pendiente",
   "driverSummary": "Resumen de {name}",
   "@driverSummary": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
-
   "settingsTitle": "Ajustes",
   "languageLabel": "Idioma",
   "languageSpanish": "Español",
@@ -59,7 +60,7 @@
   "themeDark": "Oscuro",
   "themeSystem": "Sistema",
   "paletteLabel": "Paleta de colores",
-  "paletteBusClassic": "Bus Clasico",
+  "paletteBusClassic": "Bus Clásico",
   "paletteBlueTrust": "Azul Confianza",
   "paletteGreenSafe": "Verde Seguro",
   "palettePurpleModern": "Morado Moderno",
@@ -67,49 +68,55 @@
   "manageHolidays": "Gestionar feriados",
   "addHoliday": "Agregar feriado",
   "aboutLabel": "Acerca de",
-  "versionLabel": "Version",
-  "appCreatedLabel": "Aplicacion creada el",
+  "versionLabel": "Versión",
+  "appCreatedLabel": "Aplicación creada el",
   "checkForUpdates": "Buscar actualizaciones",
   "footerCredit": "Creado por: Pedro Espinal — Todos los derechos reservados © 2026",
-
-  "updateAvailableTitle": "Nueva version disponible",
-  "updateAvailableBody": "Hay una nueva version de PagoBus disponible ({version}). Toca para descargarla.",
+  "updateAvailableTitle": "Nueva versión disponible",
+  "updateAvailableBody": "Hay una nueva versión de PagoBus disponible ({version}). Toca para descargarla.",
   "@updateAvailableBody": {
-    "placeholders": { "version": { "type": "String" } }
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "updateNow": "Descargar",
-  "updateLater": "Mas tarde",
-  "upToDate": "Ya tienes la ultima version",
-
+  "updateLater": "Más tarde",
+  "upToDate": "Ya tienes la ultima versión",
   "requiredField": "Este campo es obligatorio",
-  "invalidAmount": "Ingresa un monto valido",
-
+  "invalidAmount": "Ingresa un monto válido",
   "navReports": "Reportes",
-  "childLabel": "Nino (opcional)",
+  "childLabel": "Niño (opcional)",
   "noChildSelected": "Ninguno",
-  "childrenLabel": "Ninos",
-  "addChild": "Agregar nino",
-  "editChild": "Editar nino",
-  "confirmDeleteChild": "¿Eliminar este nino? Los pagos asociados quedaran sin nino asignado.",
-  "assignedChildrenLabel": "Ninos asignados",
-  "assignedChildrenHint": "Si asignas ninos especificos, solo ellos apareceran al agregar un pago para este chofer. Si no asignas ninguno, podras elegir cualquier nino.",
-  "totalByChild": "Total por nino",
-  "noPaymentsForChild": "Sin pagos registrados para este nino",
-
+  "childrenLabel": "Niños",
+  "addChild": "Agregar niño",
+  "editChild": "Editar niño",
+  "confirmDeleteChild": "¿Eliminar este niño? Los pagos asociados quedarán sin niño asignado.",
+  "assignedChildrenLabel": "Niños asignados",
+  "assignedChildrenHint": "Si asignas niños especificos, solo ellos aparecerán al agregar un pago para este chofer. Si no asignas ninguno, podrás elegir cualquier niño.",
+  "totalByChild": "Total por niño",
+  "noPaymentsForChild": "Sin pagos registrados para este niño",
   "generatePayments": "Generar pagos del mes",
   "generatePaymentsConfirmTitle": "Generar pagos del mes",
-  "generatePaymentsConfirm": "Se generaran los pagos de este mes para {name} segun su frecuencia (diario/semanal/mensual), sin duplicar los dias ya registrados ni los fines de semana/feriados.",
+  "generatePaymentsConfirm": "Se generarán los pagos de este mes para {name} según su frecuencia (diario/semanal/mensual), sin duplicar los días ya registrados ni los fines de semana/feriados.",
   "@generatePaymentsConfirm": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "generatePaymentsDone": "Se generaron {count} pagos nuevos",
   "@generatePaymentsDone": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "generatePaymentsNone": "No hay pagos nuevos que generar este mes",
-
   "currencyLabel": "Moneda",
-
   "securityLabel": "Seguridad",
   "pinLockLabel": "Bloqueo con PIN",
   "biometricLabel": "Desbloqueo con huella o rostro",
@@ -117,35 +124,31 @@
   "pinLabel": "PIN",
   "confirmPinLabel": "Confirmar PIN",
   "pinMismatch": "Los PIN no coinciden",
-  "pinTooShort": "El PIN debe tener al menos 4 digitos",
+  "pinTooShort": "El PIN debe tener al menos 4 dígitos",
   "enterPinTitle": "Ingresa tu PIN actual",
   "wrongPin": "PIN incorrecto",
   "unlock": "Desbloquear",
   "unlockPagoBus": "Desbloquea PagoBus",
   "useBiometric": "Usar huella o rostro",
-
   "notificationsSectionLabel": "Notificaciones",
   "reminderLabel": "Recordatorio diario",
   "reminderTimeLabel": "Hora del recordatorio",
   "reminderNotificationTitle": "PagoBus",
   "reminderNotificationBody": "Recuerda revisar los pagos del transporte escolar de hoy",
-
   "backupLabel": "Respaldo de datos",
   "exportData": "Exportar datos",
   "importData": "Importar datos",
   "exportSuccess": "Datos exportados correctamente",
   "importSuccess": "Datos importados correctamente",
   "importConfirmTitle": "Importar datos",
-  "importConfirmBody": "Esto reemplazara todos los datos actuales (choferes, ninos y pagos) con los del archivo seleccionado. Esta accion no se puede deshacer. ¿Continuar?",
+  "importConfirmBody": "Esto reemplazara todos los datos actuales (choferes, niños y pagos) con los del archivo seleccionado. Esta accion no se puede deshacer. ¿Continuar?",
   "importError": "No se pudo importar el archivo seleccionado",
-
   "reportsTitle": "Reportes",
   "totalByDriver": "Total por chofer",
   "monthlyTrend": "Tendencia mensual",
   "noDataForReports": "No hay datos para mostrar todavia",
-
-  "serviceWeekdaysLabel": "Dias de servicio",
-  "serviceWeekdaysHint": "Dias de la semana en que el chofer normalmente presta el servicio",
+  "serviceWeekdaysLabel": "Días de servicio",
+  "serviceWeekdaysHint": "Días de la semana en que el chofer normalmente presta el servicio",
   "weekdayMonShort": "L",
   "weekdayTueShort": "M",
   "weekdayWedShort": "M",
@@ -153,15 +156,18 @@
   "weekdayFriShort": "V",
   "weekdaySatShort": "S",
   "weekdaySunShort": "D",
-  "selectAtLeastOneDay": "Selecciona al menos un dia",
-
+  "selectAtLeastOneDay": "Selecciona al menos un día",
   "paymentsTabLabel": "Pagos",
   "attendanceLabel": "Asistencia",
-  "attendanceMonthSummary": "Recibido {received} de {total} dias",
+  "attendanceMonthSummary": "Recibido {received} de {total} días",
   "@attendanceMonthSummary": {
     "placeholders": {
-      "received": { "type": "int" },
-      "total": { "type": "int" }
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "received": "Recibido",
@@ -169,8 +175,89 @@
   "reasonLabel": "Motivo",
   "reasonHint": "¿Por que no se recibio el servicio?",
   "reasonRequired": "Ingresa un motivo",
-  "noAttendanceRecords": "No hay dias de servicio este mes",
-  "markNoServiceTooltip": "Marcar dia sin servicio",
-  "markNoServiceTitle": "Marcar dia sin servicio",
-  "noServiceSaved": "Guardado en asistencia"
+  "noAttendanceRecords": "No hay días de servicio este mes",
+  "markNoServiceTooltip": "Marcar día sin servicio",
+  "markNoServiceTitle": "Marcar día sin servicio",
+  "noServiceSaved": "Guardado en asistencia",
+  "selectDaysTooltip": "Seleccionar varios días",
+  "selectServiceDaysTooltip": "Marcar los días de servicio del mes",
+  "selectedDaysCount": "{count, plural, =0{Toca los días} =1{1 día seleccionado} other{{count} días seleccionados}}",
+  "@selectedDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assignButton": "Asignar",
+  "applyButton": "Aplicar",
+  "allDrivers": "Todos los choferes",
+  "amountPerDayLabel": "Monto por día",
+  "bulkDeletePayments": "Eliminar pagos",
+  "bulkConfirmDelete": "{count, plural, =1{¿Eliminar 1 pago?} other{¿Eliminar {count} pagos?}}",
+  "@bulkConfirmDelete": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkAdded": "{count, plural, =0{No se agregaron pagos.} =1{Se agregó 1 pago.} other{Se agregaron {count} pagos.}}",
+  "@bulkAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkSkippedPaid": "{count, plural, =1{1 día ya tenía pago.} other{{count} días ya tenían pago.}}",
+  "@bulkSkippedPaid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkSkippedNoService": "{count, plural, =1{1 día está sin servicio.} other{{count} días están sin servicio.}}",
+  "@bulkSkippedNoService": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkUpdated": "{count, plural, =0{No había pagos que cambiar.} =1{Se actualizó 1 pago.} other{Se actualizaron {count} pagos.}}",
+  "@bulkUpdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkDeleted": "{count, plural, =0{No había pagos que eliminar.} =1{Se eliminó 1 pago.} other{Se eliminaron {count} pagos.}}",
+  "@bulkDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkNoServiceSaved": "{count, plural, =1{1 día marcado sin servicio.} other{{count} días marcados sin servicio.}}",
+  "@bulkNoServiceSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkExtraDaysHint": "{count, plural, =1{1 día es fin de semana o feriado; se guardará como servicio eventual.} other{{count} días son fin de semana o feriado; se guardarán como servicio eventual.}}",
+  "@bulkExtraDaysHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "extraServiceLabel": "Eventual",
+  "exportError": "No se pudieron exportar los datos"
 }

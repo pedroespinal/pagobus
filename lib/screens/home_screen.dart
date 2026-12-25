@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
+import '../services/notification_service.dart';
+import '../services/settings_service.dart';
 import '../services/update_service.dart';
 import '../widgets/update_dialog.dart';
 import 'calendar_screen.dart';
@@ -21,7 +23,27 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _checkForUpdate());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _restoreReminder();
+      _checkForUpdate();
+    });
+  }
+
+  /// Android drops scheduled alarms in some cases (force stop, restore), so
+  /// the reminder is scheduled again on every start.
+  Future<void> _restoreReminder() async {
+    final settings = SettingsService.instance;
+    if (!settings.reminderEnabled) return;
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      await NotificationService.instance.scheduleDailyReminder(
+        time: settings.reminderTime,
+        title: l10n.reminderNotificationTitle,
+        body: l10n.reminderNotificationBody,
+      );
+    } catch (e) {
+      debugPrint('Could not schedule the reminder: $e');
+    }
   }
 
   Future<void> _checkForUpdate() async {

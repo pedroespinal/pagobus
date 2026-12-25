@@ -60,14 +60,27 @@ class RecurringPaymentService {
         for (var d = 1; d <= daysInMonth; d++) {
           final date = DateTime(year, month, d);
           if (date.weekday != billingWeekday) continue;
-          if (await holidays.isHoliday(date)) continue;
-          final weekStart = date.subtract(Duration(days: date.weekday - 1));
-          final weekEnd = weekStart.add(const Duration(days: 6));
+          final weekStart = DateTime(year, month, d - date.weekday + 1);
+          final weekEnd = DateTime(year, month, d - date.weekday + 7);
           final hasWeekPayment = existing.any(
             (p) => !p.date.isBefore(weekStart) && !p.date.isAfter(weekEnd),
           );
           if (hasWeekPayment) continue;
-          await createPayment(date);
+          // A holiday on the billing day moves the charge to an earlier
+          // service day of that week instead of dropping the whole week.
+          var billingDate = date;
+          while (billingDate.isAfter(weekStart) &&
+              (await holidays.isHoliday(billingDate) ||
+                  !(serviceDays.isEmpty ||
+                      serviceDays.contains(billingDate.weekday)))) {
+            billingDate = DateTime(
+              billingDate.year,
+              billingDate.month,
+              billingDate.day - 1,
+            );
+          }
+          if (await holidays.isHoliday(billingDate)) continue;
+          await createPayment(billingDate);
         }
         break;
 

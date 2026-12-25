@@ -6,8 +6,9 @@ import '../l10n/app_localizations.dart';
 import '../models/child.dart';
 import '../models/driver.dart';
 import '../models/payment.dart';
-import '../services/database_service.dart';
+import '../services/day_actions_service.dart';
 import '../services/recurring_payment_service.dart';
+import '../utils/amount_parser.dart';
 
 const _uuid = Uuid();
 
@@ -130,7 +131,7 @@ class _AddPaymentSheetState extends State<AddPaymentSheet> {
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate() || _selectedDriver == null) return;
-    final amount = double.parse(_amountController.text.replaceAll(',', '.'));
+    final amount = parseAmount(_amountController.text)!;
     final payment = Payment(
       id: widget.existing?.id ?? _uuid.v4(),
       driverId: _selectedDriver!.id,
@@ -143,13 +144,7 @@ class _AddPaymentSheetState extends State<AddPaymentSheet> {
           : _noteController.text.trim(),
       childId: _selectedChild?.id,
     );
-    await DatabaseService.instance.upsertPayment(payment);
-    // Logging a payment for this driver/day means service was received.
-    await DatabaseService.instance.setServiceRecordForDriverDate(
-      _selectedDriver!.id,
-      widget.date,
-      received: true,
-    );
+    await DayActionsService.savePayment(payment, previous: widget.existing);
     if (mounted) Navigator.of(context).pop(true);
   }
 
@@ -230,7 +225,7 @@ class _AddPaymentSheetState extends State<AddPaymentSheet> {
                 decoration: InputDecoration(labelText: l10n.amountLabel),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) return l10n.requiredField;
-                  final parsed = double.tryParse(v.replaceAll(',', '.'));
+                  final parsed = parseAmount(v);
                   if (parsed == null || parsed <= 0) return l10n.invalidAmount;
                   return null;
                 },

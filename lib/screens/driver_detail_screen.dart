@@ -6,6 +6,7 @@ import '../models/driver.dart';
 import '../models/payment.dart';
 import '../models/service_record.dart';
 import '../services/database_service.dart';
+import '../services/day_actions_service.dart';
 import '../services/recurring_payment_service.dart';
 import '../services/settings_service.dart';
 import '../utils/currency_formatter.dart';
@@ -100,17 +101,7 @@ class _DriverDetailScreenState extends State<DriverDetailScreen>
       ),
     );
     if (confirm == true) {
-      await DatabaseService.instance.deletePayment(payment.id);
-      // If no other payment covers this driver/day, the attendance entry
-      // this payment implied ("received") no longer has a basis either.
-      final samedayPayments = await DatabaseService.instance
-          .getPaymentsForDate(payment.date);
-      if (!samedayPayments.any((p) => p.driverId == payment.driverId)) {
-        await DatabaseService.instance.deleteServiceRecordForDriverDate(
-          payment.driverId,
-          payment.date,
-        );
-      }
+      await DayActionsService.deletePayment(payment);
       _loadPayments();
       _loadAttendance();
     }
